@@ -204,10 +204,16 @@
                     alert('AI 服务未初始化，请刷新页面重试');
                     return;
                 }
-                aiDialog.open(title || 'AI 助手', {
-                    hint: '我是精灵宝钻智能助手，有什么想了解的吗？',
-                    userQuestion: question
-                });
+                // 如果对话框已经打开，直接发送消息
+                if (aiDialog.isOpen && question) {
+                    aiDialog.sendMessage(question);
+                } else {
+                    // 否则打开对话框
+                    aiDialog.open(title || 'AI 助手', {
+                        hint: '我是精灵宝钻智能助手，有什么想了解的吗？',
+                        userQuestion: question
+                    });
+                }
             };
             
             // 在 header 中添加 AI 助手按钮
@@ -225,15 +231,30 @@
                     '请讲述贝伦与露西恩的爱情故事'
                 ];
                 
-                let questionList = '<div style="margin-top: 15px;"><p style="margin-bottom: 10px;">你可以选择以下问题或提出自己的问题：</p><ul style="list-style: none; padding: 0;">';
+                let questionList = '<div style="margin-top: 15px;"><p style="margin-bottom: 10px;">你可以选择以下问题或提出自己的问题：</p><ul style="list-style: none; padding: 0;" id="ai-question-list">';
                 questions.forEach((q, index) => {
-                    questionList += `<li style="margin-bottom: 8px;"><button class="question-btn" onclick="event.stopPropagation(); openGeneralAI('AI 助手', '${q}'); return false;" style="cursor: pointer;">${q}</button></li>`;
+                    questionList += `<li style="margin-bottom: 8px;"><button class="question-btn" data-question="${q.replace(/"/g, '&quot;')}">${q}</button></li>`;
                 });
                 questionList += '</ul></div>';
                 
                 aiDialog.open('AI 助手 - 精灵宝钻智能助手', {
                     hint: '欢迎使用精灵宝钻智能助手！' + questionList
                 });
+                
+                // 为问题按钮绑定事件
+                setTimeout(() => {
+                    const questionBtns = document.querySelectorAll('#ai-question-list .question-btn');
+                    questionBtns.forEach(btn => {
+                        btn.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const question = this.getAttribute('data-question');
+                            if (question && aiDialog.isOpen) {
+                                aiDialog.sendMessage(question);
+                            }
+                        });
+                    });
+                }, 100);
             };
             header.appendChild(aiButton);
             
