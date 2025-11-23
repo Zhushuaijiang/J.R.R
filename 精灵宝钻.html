@@ -13,8 +13,12 @@
         <header>
             <h1><i class="fas fa-tree"></i> 精灵宝钻家族谱系图</h1>
             <p class="subtitle">J.R.R.托尔金的中洲世界第一纪元传奇</p>
+            <div class="header-buttons" style="display: flex !important; flex-direction: row !important; gap: 10px !important; position: absolute !important; top: 20px !important; right: 20px !important;">
+                <button class="ai-trigger-btn header-ai-btn" id="mainAiBtn" title="AI助手">AI助手</button>
+                <button class="ai-trigger-btn header-ai-btn" id="sectionAiBtn" title="探索家族历史">探索</button>
+            </div>
         </header>
-        
+
         <div class="tabs">
             <button class="tab-btn active" data-tab="family-tree">家族树</button>
             <button class="tab-btn" data-tab="timeline">大事年表</button>
@@ -22,7 +26,7 @@
             <button class="tab-btn" data-tab="storylines">种族故事线</button>
             <button class="tab-btn" data-tab="themes">核心主题</button>
         </div>
-        
+
         <div class="main-content">
             <div class="content-pane active" id="family-tree-pane">
                 <div class="tree-container">
@@ -30,7 +34,7 @@
                         <!-- 家族树将通过JavaScript动态生成 -->
                     </div>
                 </div>
-                
+
                 <div class="details-container">
                     <div class="details-header">
                         <div class="character-icon">
@@ -41,7 +45,7 @@
                             <div class="character-title" id="detailTitle">中洲世界第一纪元传奇</div>
                         </div>
                     </div>
-                    
+
                     <div class="details-content">
                         <div class="section">
                             <h3 class="section-title">概述</h3>
@@ -50,14 +54,14 @@
                                 <p>点击左侧家族树中的人物，查看其详细信息和故事时间线。</p>
                             </div>
                         </div>
-                        
+
                         <div class="section">
                             <h3 class="section-title">传记</h3>
                             <div class="section-content" id="detailBio">
                                 <p>选择一个人物以查看其传记信息。</p>
                             </div>
                         </div>
-                        
+
                         <div class="section">
                             <h3 class="section-title">重要事件时间线</h3>
                             <div class="timeline" id="detailTimeline">
@@ -70,7 +74,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="content-pane" id="timeline-pane">
                 <div class="timeline-view">
                     <h2>《精灵宝钻》重大事件时间线</h2>
@@ -79,7 +83,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="content-pane" id="story-map-pane">
                 <div class="story-map-content">
                     <h2>中洲故事地图</h2>
@@ -91,13 +95,13 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="content-pane" id="storylines-pane">
                 <div class="storylines-content" id="storylinesContent">
                     <!-- 种族故事线将通过JavaScript动态生成 -->
                 </div>
             </div>
-            
+
             <div class="content-pane" id="themes-pane">
                 <div class="themes-content">
                     <h2>核心主题</h2>
@@ -130,7 +134,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="footer">
             <p>本交互式家族谱系图基于J.R.R.托尔金的《精灵宝钻》创作 | 设计用于教育与欣赏目的</p>
             <p><a href="index.html">查看演示文稿版本</a></p>
@@ -139,11 +143,11 @@
 
     <script src="data.js"></script>
     <script src="app.js"></script>
-    
+
     <!-- AI 功能模块 -->
     <script src="ai-service.js"></script>
     <script src="ai-dialog.js"></script>
-    
+
     <script>
         // 确保在 DOM 加载完成后再初始化
         document.addEventListener('DOMContentLoaded', function() {
@@ -157,7 +161,7 @@
                 maxTokens: 2000,
                 testMode: false  // 如果 API 密钥无效，可以设置为 true 使用测试模式
             });
-            
+
             // AI 功能辅助函数
             window.openFamilyTreeAI = function(characterName, context) {
                 const messages = aiService.generateFamilyTreePrompt(characterName, context);
@@ -166,7 +170,7 @@
                     userQuestion: messages[1].content
                 });
             };
-            
+
             window.openTimelineAI = function(event, year, context) {
                 const messages = aiService.generateTimelinePrompt(event, year, context);
                 aiDialog.open(`${year} - ${event}`, {
@@ -174,7 +178,7 @@
                     userQuestion: messages[1].content
                 });
             };
-            
+
             window.openMapAI = function(location, context) {
                 const messages = aiService.generateMapPrompt(location, context);
                 aiDialog.open(`中洲地理 - ${location}`, {
@@ -182,7 +186,7 @@
                     userQuestion: messages[1].content
                 });
             };
-            
+
             window.openRaceAI = function(race, aspect, context) {
                 const messages = aiService.generateRacePrompt(race, aspect, context);
                 aiDialog.open(`${race} - ${aspect}`, {
@@ -190,7 +194,7 @@
                     userQuestion: messages[1].content
                 });
             };
-            
+
             window.openThemeAI = function(theme, context) {
                 const messages = aiService.generateThemePrompt(theme, context);
                 aiDialog.open(`主题探索 - ${theme}`, {
@@ -198,7 +202,7 @@
                     userQuestion: messages[1].content
                 });
             };
-            
+
             window.openGeneralAI = function(title, question) {
                 if (!window.aiService) {
                     alert('AI 服务未初始化，请刷新页面重试');
@@ -215,53 +219,87 @@
                     });
                 }
             };
-            
-            // 在 header 中添加 AI 助手按钮
-            const header = document.querySelector('header');
-            const aiButton = document.createElement('button');
-            aiButton.className = 'ai-trigger-btn';
-            aiButton.innerHTML = '<i class="fas fa-robot"></i> AI 助手';
-            aiButton.onclick = function() {
-                // 提供多个预设问题
-                const questions = [
-                    '请介绍《精灵宝钻》的主要故事梗概',
-                    '请详细讲解费艾诺和他的精灵宝钻',
-                    '请描述魔苟斯这个角色及其在故事中的作用',
-                    '请解释精灵和人类在中洲世界中的区别',
-                    '请讲述贝伦与露西恩的爱情故事'
-                ];
-                
-                let questionList = '<div style="margin-top: 15px;"><p style="margin-bottom: 10px;">你可以选择以下问题或提出自己的问题：</p><ul style="list-style: none; padding: 0;" id="ai-question-list">';
-                questions.forEach((q, index) => {
-                    questionList += `<li style="margin-bottom: 8px;"><button class="question-btn" data-question="${q.replace(/"/g, '&quot;')}">${q}</button></li>`;
-                });
-                questionList += '</ul></div>';
-                
-                aiDialog.open('AI 助手 - 精灵宝钻智能助手', {
-                    hint: '欢迎使用精灵宝钻智能助手！' + questionList
-                });
-                
-                // 为问题按钮绑定事件
-                setTimeout(() => {
-                    const questionBtns = document.querySelectorAll('#ai-question-list .question-btn');
-                    questionBtns.forEach(btn => {
-                        btn.addEventListener('click', function(e) {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            const question = this.getAttribute('data-question');
-                            if (question && aiDialog.isOpen) {
-                                aiDialog.sendMessage(question);
-                            }
-                        });
+
+            // 为header中的AI按钮绑定事件
+            const mainAiBtn = document.getElementById('mainAiBtn');
+            const sectionAiBtn = document.getElementById('sectionAiBtn');
+
+            // 主AI助手按钮点击事件
+            if (mainAiBtn) {
+                mainAiBtn.onclick = function() {
+                    // 提供多个预设问题
+                    const questions = [
+                        '请介绍《精灵宝钻》的主要故事梗概',
+                        '请详细讲解费艾诺和他的精灵宝钻',
+                        '请描述魔苟斯这个角色及其在故事中的作用',
+                        '请解释精灵和人类在中洲世界中的区别',
+                        '请讲述贝伦与露西恩的爱情故事'
+                    ];
+
+                    let questionList = '<div class="ai-question-container"><p>你可以选择以下问题或提出自己的问题：</p><ul class="ai-question-list" id="ai-question-list">';
+                    questions.forEach((q, index) => {
+                        questionList += `<li><button class="question-btn" data-question="${q.replace(/"/g, '&quot;')}">${q}</button></li>`;
                     });
-                }, 100);
-            };
-            header.appendChild(aiButton);
-            
-            // 为各个内容区域添加 AI 探索按钮
-            addAIButtons();
+                    questionList += '</ul></div>';
+
+                    aiDialog.open('AI 助手 - 精灵宝钻智能助手', {
+                        hint: '欢迎使用精灵宝钻智能助手！' + questionList
+                    });
+
+                    // 为问题按钮绑定事件
+                    setTimeout(() => {
+                        const questionBtns = document.querySelectorAll('#ai-question-list .question-btn');
+                        questionBtns.forEach(btn => {
+                            btn.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                const question = this.getAttribute('data-question');
+                                if (question && aiDialog.isOpen) {
+                                    aiDialog.sendMessage(question);
+                                }
+                            });
+                        });
+                    }, 100);
+                };
+            }
+
+            // 探索家族历史按钮点击事件 - 根据当前选中的tab动态处理
+            if (sectionAiBtn) {
+                sectionAiBtn.onclick = function() {
+                    // 获取当前激活的tab
+                    const activeTab = document.querySelector('.tab-btn.active');
+                    const currentTab = activeTab ? activeTab.getAttribute('data-tab') : 'family-tree';
+                    
+                    // 根据不同的tab触发不同的AI功能
+                    switch(currentTab) {
+                        case 'family-tree':
+                            openFamilyTreeAI('精灵宝钻家族', '中洲世界第一纪元的传奇家族');
+                            break;
+                        case 'timeline':
+                            openTimelineAI('精灵宝钻时代的主要事件', '从精灵的觉醒到魔苟斯最终被击败');
+                            break;
+                        case 'story-map':
+                            openMapAI('中洲地图', '精灵王国、魔苟斯的要塞安格班以及其他重要地点');
+                            break;
+                        case 'storylines':
+                            openRaceAI('精灵与人类', '种族特性与文化传统');
+                            break;
+                        case 'themes':
+                            openThemeAI('精灵宝钻的核心主题', '创造与堕落、美好事物的价值、家族传承的重要性，以及希望的存在');
+                            break;
+                        default:
+                            openFamilyTreeAI('精灵宝钻家族', '中洲世界第一纪元的传奇家族');
+                    }
+                };
+            }
+
+            // 不再为各个内容区域动态添加 AI 探索按钮
+            // 所有AI功能都通过header中的两个按钮访问
+            // addAIButtons();
         });
-        
+
+        // 注释掉动态添加按钮的函数，改为使用header中的固定按钮
+        /*
         function addAIButtons() {
             // 为家族树区域添加 AI 按钮
             const familyTreePane = document.getElementById('family-tree-pane');
@@ -274,7 +312,7 @@
                 };
                 familyTreePane.insertBefore(aiBtn, familyTreePane.firstChild);
             }
-            
+
             // 为大事年表区域添加 AI 按钮
             const timelinePane = document.getElementById('timeline-pane');
             if (timelinePane) {
@@ -286,7 +324,7 @@
                 };
                 timelinePane.insertBefore(aiBtn, timelinePane.firstChild);
             }
-            
+
             // 为故事地图区域添加 AI 按钮
             const storyMapPane = document.getElementById('story-map-pane');
             if (storyMapPane) {
@@ -298,7 +336,7 @@
                 };
                 storyMapPane.insertBefore(aiBtn, storyMapPane.firstChild);
             }
-            
+
             // 为种族故事线区域添加 AI 按钮
             const storylinesPane = document.getElementById('storylines-pane');
             if (storylinesPane) {
@@ -310,7 +348,7 @@
                 };
                 storylinesPane.insertBefore(aiBtn, storylinesPane.firstChild);
             }
-            
+
             // 为核心主题区域添加 AI 按钮
             const themesPane = document.getElementById('themes-pane');
             if (themesPane) {
@@ -323,6 +361,7 @@
                 themesPane.insertBefore(aiBtn, themesPane.firstChild);
             }
         }
+        */
     </script>
 </body>
 </html>
