@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精灵宝钻家族谱系图与索引</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome CDN 替代方案 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tree"></i> 精灵宝钻家族谱系图</h1>
+            <p class="subtitle">J.R.R.托尔金的中洲世界第一纪元传奇</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="family-tree">家族树</button>
+            <button class="tab-btn" data-tab="timeline">大事年表</button>
+            <button class="tab-btn" data-tab="story-map">故事地图</button>
+            <button class="tab-btn" data-tab="storylines">种族故事线</button>
+            <button class="tab-btn" data-tab="themes">核心主题</button>
+        </div>
+        
+        <div class="main-content">
+            <div class="content-pane active" id="family-tree-pane">
+                <div class="tree-container">
+                    <div class="tree" id="familyTree">
+                        <!-- 家族树将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="details-container">
+                    <div class="details-header">
+                        <div class="character-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div>
+                            <div class="character-name" id="detailName">精灵宝钻家族</div>
+                            <div class="character-title" id="detailTitle">中洲世界第一纪元传奇</div>
+                        </div>
+                    </div>
+                    
+                    <div class="details-content">
+                        <div class="section">
+                            <h3 class="section-title">概述</h3>
+                            <div class="section-content" id="detailOverview">
+                                <p>《精灵宝钻》是J.R.R.托尔金创作的史诗奇幻作品，描述了中洲世界从创世到第三纪元结束的历史。</p>
+                                <p>点击左侧家族树中的人物，查看其详细信息和故事时间线。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="section">
+                            <h3 class="section-title">传记</h3>
+                            <div class="section-content" id="detailBio">
+                                <p>选择一个人物以查看其传记信息。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="section">
+                            <h3 class="section-title">重要事件时间线</h3>
+                            <div class="timeline" id="detailTimeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-year">选择一个人物</div>
+                                    <div class="timeline-content">查看其生平重要事件</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-pane" id="timeline-pane">
+                <div class="timeline-view">
+                    <h2>《精灵宝钻》重大事件时间线</h2>
+                    <div class="events-timeline" id="majorEventsTimeline">
+                        <!-- 重大事件时间线将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-pane" id="story-map-pane">
+                <div class="story-map-content">
+                    <h2>中洲故事地图</h2>
+                    <div id="storyMap">
+                        <!-- 故事地图将通过JavaScript动态生成 -->
+                    </div>
+                    <div class="map-location-details" id="mapLocationDetails">
+                        <p>点击地图上的标记以查看地点详情</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-pane" id="storylines-pane">
+                <div class="storylines-content" id="storylinesContent">
+                    <!-- 种族故事线将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <div class="content-pane" id="themes-pane">
+                <div class="themes-content">
+                    <h2>核心主题</h2>
+                    <div class="theme-sections">
+                        <div class="theme-card">
+                            <h3><i class="fas fa-lightbulb"></i> 创造与堕落</h3>
+                            <p>从伊露维塔的完美创世到米尔寇的堕落与破坏，展现了善恶的对立。</p>
+                        </div>
+                        <div class="theme-card">
+                            <h3><i class="fas fa-gem"></i> 精灵宝钻象征</h3>
+                            <p>精灵宝钻既是艺术的极致体现，也象征着对美好事物的执着追求及其带来的诅咒。</p>
+                        </div>
+                        <div class="theme-card">
+                            <h3><i class="fas fa-users"></i> 家族与传承</h3>
+                            <p>通过芬威家族的兴衰，展现家族纽带、责任传承以及命运的无常。</p>
+                        </div>
+                        <div class="theme-card">
+                            <h3><i class="fas fa-heartbeat"></i> 誓言与代价</h3>
+                            <p>费艾诺誓言贯穿全书，体现了执念的力量及其毁灭性的后果。</p>
+                        </div>
+                        <div class="theme-card">
+                            <h3><i class="fas fa-magic"></i> 希望与救赎</h3>
+                            <p>即使在最黑暗的时代，仍有希望之星埃雅仁迪尔照亮天空，预示着救赎的可能。</p>
+                        </div>
+                        <div class="theme-card">
+                            <h3><i class="fas fa-book"></i> 知识与智慧</h3>
+                            <p>从费艾诺的创造到加拉德瑞尔的洞察，展现了知识与智慧在中洲历史中的重要作用。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>本交互式家族谱系图基于J.R.R.托尔金的《精灵宝钻》创作 | 设计用于教育与欣赏目的</p>
+            <p><a href="index.html">查看演示文稿版本</a></p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    
+    <!-- AI 功能模块 -->
+    <script src="ai-service.js"></script>
+    <script src="ai-dialog.js"></script>
+    
+    <script>
+        // 确保在 DOM 加载完成后再初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化 AI 服务
+            window.aiService = new AIService({
+                provider: 'deepseek',
+                apiKey: 'sk-31e937b5ab43432bb81cfb20fded3159',
+                baseUrl: 'https://api.deepseek.com',
+                model: 'deepseek-chat',
+                temperature: 0.7,
+                maxTokens: 2000,
+                testMode: false  // 如果 API 密钥无效，可以设置为 true 使用测试模式
+            });
+            
+            // AI 功能辅助函数
+            window.openFamilyTreeAI = function(characterName, context) {
+                const messages = aiService.generateFamilyTreePrompt(characterName, context);
+                aiDialog.open(`探索 ${characterName} 的家族历史`, {
+                    hint: `让我为你详细讲解 ${characterName} 的家族背景和传承...`,
+                    userQuestion: messages[1].content
+                });
+            };
+            
+            window.openTimelineAI = function(event, year, context) {
+                const messages = aiService.generateTimelinePrompt(event, year, context);
+                aiDialog.open(`${year} - ${event}`, {
+                    hint: `让我为你讲述这段波澜壮阔的历史...`,
+                    userQuestion: messages[1].content
+                });
+            };
+            
+            window.openMapAI = function(location, context) {
+                const messages = aiService.generateMapPrompt(location, context);
+                aiDialog.open(`中洲地理 - ${location}`, {
+                    hint: `让我为你介绍这个传奇之地...`,
+                    userQuestion: messages[1].content
+                });
+            };
+            
+            window.openRaceAI = function(race, aspect, context) {
+                const messages = aiService.generateRacePrompt(race, aspect, context);
+                aiDialog.open(`${race} - ${aspect}`, {
+                    hint: `让我为你解析这个种族的特性...`,
+                    userQuestion: messages[1].content
+                });
+            };
+            
+            window.openThemeAI = function(theme, context) {
+                const messages = aiService.generateThemePrompt(theme, context);
+                aiDialog.open(`主题探索 - ${theme}`, {
+                    hint: `让我为你深入分析这个主题的哲学内涵...`,
+                    userQuestion: messages[1].content
+                });
+            };
+            
+            window.openGeneralAI = function(title, question) {
+                if (!window.aiService) {
+                    alert('AI 服务未初始化，请刷新页面重试');
+                    return;
+                }
+                aiDialog.open(title || 'AI 助手', {
+                    hint: '我是精灵宝钻智能助手，有什么想了解的吗？',
+                    userQuestion: question
+                });
+            };
+            
+            // 在 header 中添加 AI 助手按钮
+            const header = document.querySelector('header');
+            const aiButton = document.createElement('button');
+            aiButton.className = 'ai-trigger-btn';
+            aiButton.innerHTML = '<i class="fas fa-robot"></i> AI 助手';
+            aiButton.onclick = function() {
+                // 提供多个预设问题
+                const questions = [
+                    '请介绍《精灵宝钻》的主要故事梗概',
+                    '请详细讲解费艾诺和他的精灵宝钻',
+                    '请描述魔苟斯这个角色及其在故事中的作用',
+                    '请解释精灵和人类在中洲世界中的区别',
+                    '请讲述贝伦与露西恩的爱情故事'
+                ];
+                
+                let questionList = '<div style="margin-top: 15px;"><p style="margin-bottom: 10px;">你可以选择以下问题或提出自己的问题：</p><ul style="list-style: none; padding: 0;">';
+                questions.forEach((q, index) => {
+                    questionList += `<li style="margin-bottom: 8px;"><button class="question-btn" onclick="event.stopPropagation(); openGeneralAI('AI 助手', '${q}'); return false;" style="cursor: pointer;">${q}</button></li>`;
+                });
+                questionList += '</ul></div>';
+                
+                aiDialog.open('AI 助手 - 精灵宝钻智能助手', {
+                    hint: '欢迎使用精灵宝钻智能助手！' + questionList
+                });
+            };
+            header.appendChild(aiButton);
+            
+            // 为各个内容区域添加 AI 探索按钮
+            addAIButtons();
+        });
+        
+        function addAIButtons() {
+            // 为家族树区域添加 AI 按钮
+            const familyTreePane = document.getElementById('family-tree-pane');
+            if (familyTreePane) {
+                const aiBtn = document.createElement('button');
+                aiBtn.className = 'ai-trigger-btn section-ai-btn';
+                aiBtn.innerHTML = '<i class="fas fa-robot"></i> 探索家族历史';
+                aiBtn.onclick = function() {
+                    openFamilyTreeAI('精灵宝钻家族', '中洲世界第一纪元的传奇家族');
+                };
+                familyTreePane.insertBefore(aiBtn, familyTreePane.firstChild);
+            }
+            
+            // 为大事年表区域添加 AI 按钮
+            const timelinePane = document.getElementById('timeline-pane');
+            if (timelinePane) {
+                const aiBtn = document.createElement('button');
+                aiBtn.className = 'ai-trigger-btn section-ai-btn';
+                aiBtn.innerHTML = '<i class="fas fa-robot"></i> 探索历史事件';
+                aiBtn.onclick = function() {
+                    openTimelineAI('精灵宝钻时代的主要事件', '从精灵的觉醒到魔苟斯最终被击败');
+                };
+                timelinePane.insertBefore(aiBtn, timelinePane.firstChild);
+            }
+            
+            // 为故事地图区域添加 AI 按钮
+            const storyMapPane = document.getElementById('story-map-pane');
+            if (storyMapPane) {
+                const aiBtn = document.createElement('button');
+                aiBtn.className = 'ai-trigger-btn section-ai-btn';
+                aiBtn.innerHTML = '<i class="fas fa-robot"></i> 探索中洲地理';
+                aiBtn.onclick = function() {
+                    openMapAI('中洲地图', '精灵王国、魔苟斯的要塞安格班以及其他重要地点');
+                };
+                storyMapPane.insertBefore(aiBtn, storyMapPane.firstChild);
+            }
+            
+            // 为种族故事线区域添加 AI 按钮
+            const storylinesPane = document.getElementById('storylines-pane');
+            if (storylinesPane) {
+                const aiBtn = document.createElement('button');
+                aiBtn.className = 'ai-trigger-btn section-ai-btn';
+                aiBtn.innerHTML = '<i class="fas fa-robot"></i> 探索种族文化';
+                aiBtn.onclick = function() {
+                    openRaceAI('精灵与人类', '种族特性与文化传统');
+                };
+                storylinesPane.insertBefore(aiBtn, storylinesPane.firstChild);
+            }
+            
+            // 为核心主题区域添加 AI 按钮
+            const themesPane = document.getElementById('themes-pane');
+            if (themesPane) {
+                const aiBtn = document.createElement('button');
+                aiBtn.className = 'ai-trigger-btn section-ai-btn';
+                aiBtn.innerHTML = '<i class="fas fa-robot"></i> 探索作品主题';
+                aiBtn.onclick = function() {
+                    openThemeAI('精灵宝钻的核心主题', '创造与堕落、美好事物的价值、家族传承的重要性，以及希望的存在');
+                };
+                themesPane.insertBefore(aiBtn, themesPane.firstChild);
+            }
+        }
+    </script>
+</body>
+</html>

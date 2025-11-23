@@ -1,0 +1,737 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>精灵宝钻 - 中洲世界的故事</title>
+
+		<link rel="stylesheet" href="reveal.js-master/dist/reset.css">
+		<link rel="stylesheet" href="reveal.js-master/dist/reveal.css">
+		<link rel="stylesheet" href="reveal.js-master/dist/theme/black.css">
+		
+		<!-- Theme used for syntax highlighted code -->
+		<link rel="stylesheet" href="reveal.js-master/plugin/highlight/monokai.css">
+		
+		<!-- Custom styles -->
+		<style>
+			/* 使用自定义字体 */
+			@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+			
+			body {
+				background: #0a0e27;
+				background-image: 
+					radial-gradient(at 40% 20%, rgba(76, 201, 240, 0.1) 0px, transparent 50%),
+					radial-gradient(at 80% 0%, rgba(147, 51, 234, 0.1) 0px, transparent 50%),
+					radial-gradient(at 0% 50%, rgba(59, 130, 246, 0.1) 0px, transparent 50%);
+				font-family: 'Lora', serif;
+			}
+			
+			.reveal {
+				font-family: 'Lora', serif;
+			}
+			
+			.reveal h1, .reveal h2, .reveal h3 {
+				font-family: 'Cinzel', serif;
+				color: #ffd700;
+				text-shadow: 0 0 20px rgba(255, 215, 0, 0.6),
+				             0 0 40px rgba(255, 215, 0, 0.4),
+				             0 2px 4px rgba(0, 0, 0, 0.8);
+				text-transform: uppercase;
+				letter-spacing: 2px;
+			}
+			
+			.reveal .slide-number {
+				color: #ffd700;
+				font-weight: bold;
+				background: rgba(0, 0, 0, 0.5);
+				padding: 5px 10px;
+				border-radius: 4px;
+			}
+			
+			.reveal section img {
+				border: none;
+				box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+				border-radius: 8px;
+			}
+			
+			.reveal .controls {
+				right: 20px;
+				bottom: 20px;
+				z-index: 100;
+			}
+			
+			.reveal .controls button {
+				color: #ffd700;
+				opacity: 0.7;
+				background: rgba(0, 0, 0, 0.6);
+				border: 2px solid rgba(255, 215, 0, 0.4);
+				box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+				transition: all 0.3s ease;
+			}
+			
+			.reveal .controls button.enabled:hover {
+				opacity: 1;
+				background: rgba(255, 215, 0, 0.2);
+				box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+				transform: scale(1.1);
+			}
+			
+			.reveal .progress {
+				z-index: 100;
+				bottom: 0;
+				left: 0;
+				width: 100%;
+				height: 3px;
+			}
+			
+			.reveal .progress span {
+				background: linear-gradient(90deg, #ffd700 0%, #ff6b6b 100%);
+				box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+				transition: width 800ms cubic-bezier(0.26, 0.86, 0.44, 0.985);
+			}
+			
+			.slides section {
+				background: linear-gradient(135deg, rgba(10, 14, 39, 0.95) 0%, rgba(20, 25, 60, 0.95) 100%);
+				border-radius: 20px;
+				padding: 40px;
+				box-shadow: 
+					0 20px 60px rgba(0, 0, 0, 0.5),
+					0 0 0 1px rgba(255, 215, 0, 0.1),
+					inset 0 0 60px rgba(255, 215, 0, 0.03);
+				border: 1px solid rgba(255, 215, 0, 0.2);
+				color: #e9e9e9;
+				backdrop-filter: blur(10px);
+				overflow-y: auto !important;
+				max-height: 90vh;
+			}
+			
+			.slides section h1 {
+				font-size: 3em;
+				color: #ffd700;
+				margin-bottom: 0.5em;
+				font-weight: 700;
+			}
+			
+			.slides section h2 {
+				font-size: 2.2em;
+				color: #ffd700;
+				margin-bottom: 0.8em;
+				margin-top: 0.3em;
+				font-weight: 700;
+			}
+			
+			.slides section h3 {
+				font-size: 1.6em;
+				color: #4cc9f0;
+				margin-bottom: 0.6em;
+				font-weight: 700;
+				text-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+			}
+			
+			.slides section p {
+				margin-bottom: 1em;
+				font-size: 1.1em;
+				line-height: 1.8;
+			}
+			
+			.slides section ul {
+				margin-left: 2em;
+				margin-bottom: 1.5em;
+				list-style: none;
+			}
+			
+			.slides section li {
+				margin-bottom: 0.8em;
+				padding-left: 1.5em;
+				position: relative;
+				font-size: 1.1em;
+				line-height: 1.6;
+			}
+			
+			.slides section li::before {
+				content: '✦';
+				position: absolute;
+				left: 0;
+				color: #ffd700;
+				font-size: 0.8em;
+			}
+			
+			.family-tree-container {
+				background: linear-gradient(135deg, rgba(20, 25, 60, 0.6) 0%, rgba(30, 35, 70, 0.6) 100%);
+				border-radius: 16px;
+				padding: 25px;
+				margin: 20px auto;
+				max-width: 95%;
+				max-height: 65vh;
+				overflow-y: auto;
+				color: #e9e9e9;
+				border: 1px solid rgba(255, 215, 0, 0.15);
+				backdrop-filter: blur(5px);
+			}
+			
+			.character-box {
+				background: linear-gradient(135deg, rgba(50, 50, 90, 0.8) 0%, rgba(40, 40, 70, 0.8) 100%);
+				border-radius: 12px;
+				border: 2px solid rgba(255, 215, 0, 0.4);
+				padding: 20px;
+				margin: 12px;
+				display: inline-block;
+				min-width: 160px;
+				color: #e9e9e9;
+				transition: all 0.3s ease;
+				box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+			}
+			
+			.character-box:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+				border-color: rgba(255, 215, 0, 0.7);
+			}
+			
+			.character-box h4 {
+				color: #ffd700;
+				margin-bottom: 8px;
+				font-size: 1.2em;
+				text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+			}
+			
+			.character-box p {
+				margin: 4px 0;
+				font-size: 0.9em;
+				color: #d0d0d0;
+			}
+			
+			.map-container {
+				width: 100%;
+				height: 500px;
+				border-radius: 12px;
+				border: 2px solid rgba(76, 201, 240, 0.4);
+				overflow: hidden;
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+				background: url('./images/middle-earth-map.svg') center/contain no-repeat #0a1929;
+				position: relative;
+				margin: 20px auto;
+			}
+			
+			.timeline-container {
+				background: linear-gradient(135deg, rgba(20, 25, 60, 0.6) 0%, rgba(30, 35, 70, 0.6) 100%);
+				border-radius: 16px;
+				padding: 30px;
+				margin: 20px auto;
+				max-width: 90%;
+				max-height: 65vh;
+				overflow-y: auto;
+				color: #e9e9e9;
+				border: 1px solid rgba(255, 215, 0, 0.15);
+				backdrop-filter: blur(5px);
+				scrollbar-width: thin;
+				scrollbar-color: rgba(255, 215, 0, 0.5) rgba(0, 0, 0, 0.3);
+			}
+			
+			.events-timeline {
+				position: relative;
+				padding-left: 30px;
+			}
+			
+			.events-timeline::before {
+				content: '';
+				position: absolute;
+				left: 10px;
+				top: 0;
+				bottom: 0;
+				width: 3px;
+				background: linear-gradient(180deg, #ffd700 0%, #4cc9f0 100%);
+				box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+			}
+			
+			.events-timeline-item {
+				position: relative;
+				margin-bottom: 20px;
+			}
+			
+			.events-timeline-item::before {
+				content: '';
+				position: absolute;
+				left: -26px;
+				top: 5px;
+				width: 14px;
+				height: 14px;
+				border-radius: 50%;
+				background: #ffd700;
+				border: 3px solid #4cc9f0;
+				box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+			}
+			
+			.timeline-year {
+				font-weight: bold;
+				color: #ffd700;
+				margin-bottom: 8px;
+				font-size: 1.1em;
+				text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+			}
+			
+			.timeline-content {
+				color: #d0d0d0;
+				line-height: 1.6;
+			}
+			
+			.storyline-container {
+				background: linear-gradient(135deg, rgba(20, 25, 60, 0.6) 0%, rgba(30, 35, 70, 0.6) 100%);
+				border-radius: 16px;
+				padding: 25px;
+				margin: 20px auto;
+				max-width: 90%;
+				max-height: 65vh;
+				overflow-y: auto;
+				color: #e9e9e9;
+				border: 1px solid rgba(255, 215, 0, 0.15);
+				backdrop-filter: blur(5px);
+			}
+			
+			.theme-card {
+				background: linear-gradient(135deg, rgba(50, 50, 90, 0.7) 0%, rgba(40, 40, 70, 0.7) 100%);
+				border-radius: 12px;
+				padding: 20px;
+				border: 1px solid rgba(255, 215, 0, 0.3);
+				margin-bottom: 18px;
+				color: #e9e9e9;
+				transition: all 0.3s ease;
+				box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+			}
+			
+			.theme-card:hover {
+				transform: translateY(-3px);
+				box-shadow: 0 6px 20px rgba(255, 215, 0, 0.2);
+				border-color: rgba(255, 215, 0, 0.5);
+			}
+			
+			.theme-card h3 {
+				color: #ffd700;
+				margin-bottom: 12px;
+				font-size: 1.3em;
+				text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+			}
+			
+			blockquote {
+				border-left: 5px solid #ffd700;
+				padding: 20px 30px;
+				margin: 25px 0;
+				background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, rgba(40, 40, 70, 0.5) 100%);
+				font-style: italic;
+				color: #f0f0f0;
+				border-radius: 0 8px 8px 0;
+				box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+				font-size: 1.05em;
+				line-height: 1.8;
+			}
+			
+			/* 自定义滚动条样式 */
+			.timeline-container::-webkit-scrollbar,
+			.family-tree-container::-webkit-scrollbar,
+			.storyline-container::-webkit-scrollbar,
+			.slides section::-webkit-scrollbar {
+				width: 8px;
+			}
+			
+			.timeline-container::-webkit-scrollbar-track,
+			.family-tree-container::-webkit-scrollbar-track,
+			.storyline-container::-webkit-scrollbar-track,
+			.slides section::-webkit-scrollbar-track {
+				background: rgba(0, 0, 0, 0.3);
+				border-radius: 10px;
+			}
+			
+			.timeline-container::-webkit-scrollbar-thumb,
+			.family-tree-container::-webkit-scrollbar-thumb,
+			.storyline-container::-webkit-scrollbar-thumb,
+			.slides section::-webkit-scrollbar-thumb {
+				background: rgba(255, 215, 0, 0.5);
+				border-radius: 10px;
+			}
+			
+			.timeline-container::-webkit-scrollbar-thumb:hover,
+			.family-tree-container::-webkit-scrollbar-thumb:hover,
+			.storyline-container::-webkit-scrollbar-thumb:hover,
+			.slides section::-webkit-scrollbar-thumb:hover {
+				background: rgba(255, 215, 0, 0.7);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h1>精灵宝钻</h1>
+					<h3>J.R.R.托尔金的中洲世界</h3>
+					<p>第一纪元的传奇故事</p>
+					<button class="ai-trigger-btn" onclick="openGeneralAI('精灵宝钻作品介绍')" style="position: absolute; top: 20px; right: 20px;">AI 探索</button>
+					<aside class="notes">
+						欢迎来到精灵宝钻的世界！这是一部讲述中洲世界创世神话和第一纪元传奇的史诗作品。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>创世与主要角色</h2>
+					<div class="family-tree-container fragment fade-in-then-semi-out">
+						<h3>伊露维塔与堕落的米尔寇</h3>
+						<div style="display: flex; justify-content: space-around; flex-wrap: wrap; position: relative;">
+							<button class="ai-trigger-btn" onclick="openFamilyTreeAI('伊露维塔', '至高神，一切存在的创造者')">AI 探索</button>
+							<div class="character-box fragment fade-up">
+								<h4>伊露维塔</h4>
+								<p>一如·造物主</p>
+								<p>一切存在的创造者</p>
+							</div>
+							<div class="character-box fragment fade-up">
+								<h4>米尔寇</h4>
+								<p>魔苟斯·黑暗大敌</p>
+								<p>堕落的埃努</p>
+							</div>
+						</div>
+					</div>
+					<aside class="notes">
+						故事始于伊露维塔——至高神，他创造了所有存在。米尔寇是第一个堕落的埃努，后来被称为魔苟斯，他嫉妒伊露维塔的创造。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>精灵的觉醒</h2>
+					<ul>
+						<li class="fragment fade-in">精灵在奎维耶能湖畔苏醒</li>
+						<li class="fragment fade-in">他们是伊露维塔的首生儿女</li>
+						<li class="fragment fade-in">开始了前往阿门洲的伟大旅程</li>
+					</ul>
+					<aside class="notes">
+						精灵是伊露维塔的首生儿女，在奎维耶能湖畔苏醒。他们响应维拉的召唤，开始了前往阿门洲的伟大旅程。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>芬威家族</h2>
+					<div class="family-tree-container fragment fade-in-then-semi-out">
+						<h3>诺多族的王室血脉</h3>
+						<div style="text-align: center; position: relative;" class="fragment fade-up">
+							<button class="ai-trigger-btn" onclick="openFamilyTreeAI('芬威家族', '诺多族的王室血脉传承')">AI 探索</button>
+							<div class="character-box">
+								<h4>芬威</h4>
+								<p>诺多族初代至高王</p>
+							</div>
+						</div>
+						<div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+							<div class="character-box fragment fade-up">
+								<h4>费艾诺</h4>
+								<p>精灵宝钻创造者</p>
+							</div>
+							<div class="character-box fragment fade-up">
+								<h4>芬国昐</h4>
+								<p>诺多族至高王</p>
+							</div>
+							<div class="character-box fragment fade-up">
+								<h4>菲纳芬</h4>
+								<p>阿门洲诺多族王</p>
+							</div>
+						</div>
+					</div>
+					<aside class="notes">
+						芬威是诺多族的初代至高王，他的三个儿子分别是费艾诺、芬国昐和菲纳芬，他们的后代构成了精灵宝钻故事的主要角色。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>精灵宝钻的创造</h2>
+					<ul>
+						<li class="fragment fade-in">费艾诺创造出三颗精灵宝钻</li>
+						<li class="fragment fade-in">它们蕴含着双圣树的光芒</li>
+						<li class="fragment fade-in">被誉为最伟大的精灵工艺作品</li>
+					</ul>
+					<aside class="notes">
+						费艾诺是芬威的长子，他创造了三颗精灵宝钻，这些宝石蕴含着维林诺双圣树的光芒，是精灵工艺的巅峰之作。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>魔苟斯的背叛</h2>
+					<ul>
+						<li class="fragment fade-in">魔苟斯杀死芬威</li>
+						<li class="fragment fade-in">窃取精灵宝钻</li>
+						<li class="fragment fade-in">摧毁双圣树</li>
+					</ul>
+					<aside class="notes">
+						魔苟斯潜入维林诺，杀死了芬威并夺走了三颗精灵宝钻，同时摧毁了为阿尔达带来光明的双圣树。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>费艾诺誓言</h2>
+					<blockquote class="fragment fade-in">
+						我们诅咒魔苟斯，永远追击他直到世界末日。我们诅咒世界上所有拥有精灵宝钻的人或精灵或恶魔，无论他们是谁。我们诅咒所有协助他们的人或精灵或恶魔，直到世界末日。
+					</blockquote>
+					<aside class="notes">
+						费艾诺和他的七个儿子发下了可怕的誓言，要夺回精灵宝钻，无论它们落入谁手。这个誓言最终导致了无数悲剧。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>诺多族的叛乱</h2>
+					<ul>
+						<li class="fragment fade-in">费艾诺领导诺多族违背维拉意志</li>
+						<li class="fragment fade-in">离开阿门洲返回中洲</li>
+						<li class="fragment fade-in">在澳阔泷迪犯下第一次亲族残杀</li>
+					</ul>
+					<aside class="notes">
+						费艾诺带领诺多族精灵违背维拉的意愿，离开阿门洲返回中洲。为了夺取帖勒瑞族的船只，他们犯下了第一次亲族残杀。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>中洲故事地图</h2>
+					<div class="map-container fragment fade-in" style="position: relative;">
+						<button class="ai-trigger-btn" onclick="openMapAI('中洲地图', '精灵王国、魔苟斯的要塞安格班以及其他重要地点')" style="top: 10px; right: 10px;">AI 探索</button>
+					</div>
+					<aside class="notes">
+						这是中洲第一纪元的地图，显示了精灵王国、魔苟斯的要塞安格班以及其他重要地点的位置。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>主要事件时间线</h2>
+					<div class="timeline-container fragment fade-in-then-semi-out" style="position: relative;">
+						<button class="ai-trigger-btn" onclick="openTimelineAI('精灵宝钻时代的主要事件', '从精灵的觉醒到魔苟斯最终被击败')">AI 探索</button>
+						<div class="events-timeline">
+							<div class="events-timeline-item fragment fade-left">
+								<div class="timeline-year">双树纪元1050年</div>
+								<div class="timeline-content">精灵在奎维耶能苏醒</div>
+							</div>
+							<div class="events-timeline-item fragment fade-left">
+								<div class="timeline-year">双树纪元1450年</div>
+								<div class="timeline-content">费艾诺创造精灵宝钻</div>
+							</div>
+							<div class="events-timeline-item fragment fade-left">
+								<div class="timeline-year">双树纪元1495年</div>
+								<div class="timeline-content">魔苟斯窃取精灵宝钻，费艾诺发誓夺回</div>
+							</div>
+							<div class="events-timeline-item fragment fade-left">
+								<div class="timeline-year">第一纪元1年</div>
+								<div class="timeline-content">诺多族登陆中洲</div>
+							</div>
+							<div class="events-timeline-item fragment fade-left">
+								<div class="timeline-year">第一纪元455年</div>
+								<div class="timeline-content">骤火之战</div>
+							</div>
+							<div class="events-timeline-item fragment fade-left">
+								<div class="timeline-year">第一纪元472年</div>
+								<div class="timeline-content">泪雨之战</div>
+							</div>
+							<div class="events-timeline-item fragment fade-left">
+								<div class="timeline-year">第一纪元510年</div>
+								<div class="timeline-content">刚多林陷落</div>
+							</div>
+							<div class="events-timeline-item fragment fade-left">
+								<div class="timeline-year">第一纪元末期</div>
+								<div class="timeline-content">愤怒之战，魔苟斯被击败</div>
+							</div>
+						</div>
+					</div>
+					<aside class="notes">
+						这是精灵宝钻时代的主要事件时间线，从精灵的觉醒到魔苟斯最终被击败。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>精灵故事线</h2>
+					<div class="storyline-container fragment fade-in-then-semi-out" style="position: relative;">
+						<button class="ai-trigger-btn" onclick="openRaceAI('精灵', '种族特性与文化传统')">AI 探索</button>
+						<div class="theme-card fragment fade-up">
+							<h3>精灵的特点</h3>
+							<ul>
+								<li class="fragment fade-in">不朽：精灵不会因年老而死亡</li>
+								<li class="fragment fade-in">超凡的体能：比人类更强壮、敏捷、有耐力</li>
+								<li class="fragment fade-in">技艺精湛：在工艺、诗歌、音乐等方面有非凡天赋</li>
+								<li class="fragment fade-in">与自然的联系：能感知自然变化，与动植物建立联系</li>
+							</ul>
+						</div>
+					</div>
+					<aside class="notes">
+						精灵是伊露维塔的首生儿女，拥有不朽的生命和超凡的能力。他们在工艺、艺术和与自然的联系方面有着独特的天赋。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>人类故事线</h2>
+					<div class="storyline-container fragment fade-in-then-semi-out" style="position: relative;">
+						<button class="ai-trigger-btn" onclick="openRaceAI('人类', '种族特性与文化传统')">AI 探索</button>
+						<div class="theme-card fragment fade-up">
+							<h3>人类的特点</h3>
+							<ul>
+								<li class="fragment fade-in">有限的生命周期：虽然寿命较短，但使他们更加珍惜时间</li>
+								<li class="fragment fade-in">适应性强：比精灵更快适应环境变化</li>
+								<li class="fragment fade-in">自由意志：拥有选择自己命运的自由</li>
+								<li class="fragment fade-in">勇气：面对危险时展现出非凡的勇气</li>
+							</ul>
+						</div>
+					</div>
+					<aside class="notes">
+						人类是伊露维塔的次生儿女，虽然寿命短暂，但他们拥有自由意志和强大的适应能力。他们的短暂生命使他们更加珍惜时间。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>核心主题</h2>
+					<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; position: relative;">
+						<button class="ai-trigger-btn" onclick="openThemeAI('精灵宝钻的核心主题', '创造与堕落、美好事物的价值、家族传承的重要性，以及希望的存在')" style="top: 10px; right: 10px;">AI 探索</button>
+						<div class="theme-card fragment fade-up">
+							<h3>创造与堕落</h3>
+							<p>从伊露维塔的完美创世到米尔寇的堕落与破坏</p>
+						</div>
+						<div class="theme-card fragment fade-up">
+							<h3>精灵宝钻象征</h3>
+							<p>艺术的极致体现，也象征着对美好事物的执着追求</p>
+						</div>
+						<div class="theme-card fragment fade-up">
+							<h3>家族与传承</h3>
+							<p>芬威家族的兴衰，展现家族纽带与命运无常</p>
+						</div>
+						<div class="theme-card fragment fade-up">
+							<h3>希望与救赎</h3>
+							<p>即使在最黑暗的时代，仍有希望之星照亮天空</p>
+						</div>
+					</div>
+					<aside class="notes">
+						精灵宝钻探讨了多个深刻主题，包括创造与堕落、美好事物的价值、家族传承的重要性，以及即使在最黑暗时刻也存在的希望。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>贝伦与露西恩</h2>
+					<ul style="position: relative;">
+						<button class="ai-trigger-btn" onclick="openGeneralAI('贝伦与露西恩的爱情故事')">AI 探索</button>
+						<li class="fragment fade-in">人类贝伦与精灵露西恩的爱情故事</li>
+						<li class="fragment fade-in">完成了从魔苟斯王冠上取下精灵宝钻的壮举</li>
+						<li class="fragment fade-in">被誉为中洲历史上最著名的爱情故事</li>
+					</ul>
+					<aside class="notes">
+						贝伦与露西恩的爱情故事是精灵宝钻中最感人的篇章之一，他们的爱情跨越了种族的界限，并完成了几乎不可能完成的任务。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h2>埃雅仁迪尔</h2>
+					<ul style="position: relative;">
+						<button class="ai-trigger-btn" onclick="openGeneralAI('埃雅仁迪尔的传奇')">AI 探索</button>
+						<li class="fragment fade-in">图尔巩之女伊缀尔与人类英雄图奥之子</li>
+						<li class="fragment fade-in">带着精灵宝钻航行至阿门洲寻求维拉帮助</li>
+						<li class="fragment fade-in">成为天空中的希望之星</li>
+					</ul>
+					<aside class="notes">
+						埃雅仁迪尔继承了精灵和人类的血统，他带着精灵宝钻航行至阿门洲，为中洲的精灵与人类祈求维拉的帮助，最终成为天空中的星辰。
+					</aside>
+				</section>
+
+				<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+					<h1>感谢观看</h1>
+					<p>精灵宝钻 - J.R.R.托尔金的中洲世界</p>
+					<p>愿维拉保佑你们的道路</p>
+					<button class="ai-trigger-btn" onclick="openGeneralAI('对精灵宝钻作品的感想与讨论')" style="position: absolute; top: 20px; right: 20px;">AI 探索</button>
+				</section>
+			</div>
+		</div>
+
+		<script src="reveal.js-master/dist/reveal.js"></script>
+		<script src="reveal.js-master/plugin/notes/notes.js"></script>
+		<script src="reveal.js-master/plugin/markdown/markdown.js"></script>
+		<script src="reveal.js-master/plugin/highlight/highlight.js"></script>
+		
+		<!-- AI 功能模块 -->
+		<script src="ai-service.js"></script>
+		<script src="ai-dialog.js"></script>
+		<script>
+			// More info about initialization & config:
+			// - https://revealjs.com/initialization/
+			// - https://revealjs.com/config/
+			// 初始化 AI 服务
+			window.aiService = new AIService({
+				provider: 'deepseek',
+				apiKey: 'sk-31e937b5ab43432bb81cfb20fded3159',
+				baseUrl: 'https://api.deepseek.com',
+				model: 'deepseek-chat',
+				temperature: 0.7,
+				maxTokens: 2000
+			});
+			
+			// AI 功能辅助函数
+			window.openFamilyTreeAI = function(characterName, context) {
+				const messages = aiService.generateFamilyTreePrompt(characterName, context);
+				aiDialog.open(`探索 ${characterName} 的家族历史`, {
+					hint: `让我为你详细讲解 ${characterName} 的家族背景和传承...`,
+					userQuestion: messages[1].content
+				});
+			};
+			
+			window.openTimelineAI = function(event, year, context) {
+				const messages = aiService.generateTimelinePrompt(event, year, context);
+				aiDialog.open(`${year} - ${event}`, {
+					hint: `让我为你讲述这段波澜壮阔的历史...`,
+					userQuestion: messages[1].content
+				});
+			};
+			
+			window.openMapAI = function(location, context) {
+				const messages = aiService.generateMapPrompt(location, context);
+				aiDialog.open(`中洲地理 - ${location}`, {
+					hint: `让我为你介绍这个传奇之地...`,
+					userQuestion: messages[1].content
+				});
+			};
+			
+			window.openRaceAI = function(race, aspect, context) {
+				const messages = aiService.generateRacePrompt(race, aspect, context);
+				aiDialog.open(`${race} - ${aspect}`, {
+					hint: `让我为你解析这个种族的特性...`,
+					userQuestion: messages[1].content
+				});
+			};
+			
+			window.openThemeAI = function(theme, context) {
+				const messages = aiService.generateThemePrompt(theme, context);
+				aiDialog.open(`主题探索 - ${theme}`, {
+					hint: `让我为你深入分析这个主题的哲学内涵...`,
+					userQuestion: messages[1].content
+				});
+			};
+			
+			window.openGeneralAI = function(title) {
+				aiDialog.open(title || 'AI 助手');
+			};
+			
+			Reveal.initialize({
+				hash: true,
+				center: true,
+				progress: true,
+				mouseWheel: true,
+				transition: 'convex', // 使用convex转场效果，更有立体感
+				transitionSpeed: 'default',
+				controls: true,
+				controlsTutorial: true,
+				slideNumber: 'c/t', // 显示当前页/总页数
+				showSlideNumber: 'all',
+				// 移除固定宽高限制，使用自适应
+				width: 960,
+				height: 700,
+				margin: 0.04,
+				minScale: 0.2,
+				maxScale: 2.0,
+				// 启用键盘导航
+				keyboard: true,
+				// 启用触摸导航
+				touch: true,
+				// 启用概览模式
+				overview: true,
+				// 背景转场
+				backgroundTransition: 'fade',
+				
+				// Learn about plugins: https://revealjs.com/plugins/
+				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
+			});
+		</script>
+	</body>
+</html>

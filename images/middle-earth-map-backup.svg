@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
+  <!-- 背景 -->
+  <rect width="100%" height="100%" fill="#1a5d38"/>
+  
+  <!-- 海洋 -->
+  <rect x="0" y="0" width="1000" height="100" fill="#2a7a99"/>
+  <rect x="0" y="500" width="1000" height="100" fill="#2a7a99"/>
+  <rect x="0" y="200" width="150" height="200" fill="#2a7a99"/>
+  <rect x="850" y="200" width="150" height="200" fill="#2a7a99"/>
+  
+  <!-- 大陆 -->
+  <path d="M200,150 Q300,120 400,150 T600,180 Q700,200 800,180 L800,400 Q700,420 600,400 T400,380 Q300,360 200,380 Z" fill="#3d8c55"/>
+  
+  <!-- 河流 -->
+  <path d="M250,200 Q300,220 350,210 T450,230 Q500,250 550,240 T650,260" stroke="#48cae4" stroke-width="8" fill="none"/>
+  <path d="M300,300 Q350,320 400,310 T500,330" stroke="#48cae4" stroke-width="6" fill="none"/>
+  
+  <!-- 森林 -->
+  <circle cx="300" cy="180" r="30" fill="#2a9d8f" opacity="0.7"/>
+  <circle cx="500" cy="350" r="40" fill="#2a9d8f" opacity="0.7"/>
+  <circle cx="700" cy="200" r="35" fill="#2a9d8f" opacity="0.7"/>
+  
+  <!-- 山脉 -->
+  <polygon points="400,250 420,200 440,250" fill="#7a7a7a"/>
+  <polygon points="460,270 480,220 500,270" fill="#7a7a7a"/>
+  <polygon points="520,230 540,180 560,230" fill="#7a7a7a"/>
+  <polygon points="600,300 620,250 640,300" fill="#7a7a7a"/>
+  
+  <!-- 城市标记 -->
+  <circle cx="350" cy="250" r="6" fill="#f72585" stroke="#fff" stroke-width="2"/>
+  <circle cx="450" cy="300" r="6" fill="#f72585" stroke="#fff" stroke-width="2"/>
+  <circle cx="550" cy="200" r="6" fill="#f72585" stroke="#fff" stroke-width="2"/>
+  <circle cx="650" cy="350" r="6" fill="#f72585" stroke="#fff" stroke-width="2"/>
+  
+  <!-- 标签 -->
+  <text x="350" y="240" font-family="Arial" font-size="12" fill="#fff" text-anchor="middle">刚多林</text>
+  <text x="450" y="290" font-family="Arial" font-size="12" fill="#fff" text-anchor="middle">多瑞亚斯</text>
+  <text x="550" y="190" font-family="Arial" font-size="12" fill="#fff" text-anchor="middle">纳国斯隆德</text>
+  <text x="650" y="340" font-family="Arial" font-size="12" fill="#fff" text-anchor="middle">明霓国斯</text>
+</svg>
